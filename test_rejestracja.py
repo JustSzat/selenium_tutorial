@@ -1,7 +1,7 @@
 from selenium import webdriver
 import unittest
 from time import sleep
-
+from selenium.webdriver.support.select import Select
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -46,7 +46,33 @@ class RegisterNewUserTest(unittest.TestCase):
                 EC.presence_of_element_located((By.XPATH, '//label[@for="id_gender1"]')))
             gender_male.click()
 
+        # 5. Wpisz nazwisko
+            self.driver.find_element(By.ID, "customer_firstname").send_keys(TestData.LAST_NAME)
+
+        # 6. Sprawdź poprawność e-maila
+            email_input = self.driver.find_element(By.ID, "email")
+            email_actual = email_input.get_attribute("value")
+            self.assertEqual(TestData.EMAIL, email_actual)
+
+        # 7. Wpisz hasło
+            self.driver.find_element(By.ID, "passwd").send_keys(TestData.VALID_PASSWORD)
+
+        # 8. Wybierz datę urodzenia
+            days = Select(self.driver.find_element(By.ID, "days"))
+            days.select_by_value(TestData.BIRTH_DAY)
+            months = Select(self.driver.find_element(By.ID, "months"))
+            months.select_by_value(TestData.BIRTH_MONTH)
+            years = Select(self.driver.find_element(By.ID, "years"))
+            years.select_by_value(TestData.BIRTH_YEAR)
+
+        # 9. Kliknij Register
+            self.driver.find_element(By.ID, "submitAccount").click()
+        ### UWAGA! TUTAJ BEDZIE TEST! ####
+        no_of_errors_message = self.driver.find_element(By.XPATH, '//div[@class="alert alert-danger"]/p[1]')
+        print(no_of_errors_message.text)
+
         # Czekam (usune po napisaniu tekstu)
+
         sleep(10)
 
 
